@@ -1,0 +1,16 @@
+{
+  "name": "subtitle-shift",
+  "version": "0.1.0",
+  "description": "Shift SRT subtitle timestamps and validate cue timing while preserving cue text.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node cli.mjs"
+  },
+  "exports": "./index.mjs"
+}

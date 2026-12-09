@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {run} from './index.mjs';
+test("behavior 1",async()=>assert.deepEqual(await run({"text":"1\n00:00:01,000 --> 00:00:02,500\nHello","offsetMs":500}),"1\n00:00:01,500 --> 00:00:03,000\nHello\n"));
+test("behavior 2",async()=>assert.deepEqual(await run({"text":"1\n00:00:00,100 --> 00:00:01,000\nHi","offsetMs":-500,"clamp":true}),"1\n00:00:00,000 --> 00:00:00,500\nHi\n"));
+test("behavior 3",async()=>assert.deepEqual(await run({"text":"","offsetMs":0}),""));
+test('invalid input 1',async()=>assert.rejects(async()=>run({"text":"1\n00:00:00,100 --> 00:00:01,000\nHi","offsetMs":-500})));
+test('invalid input 2',async()=>assert.rejects(async()=>run({"text":"1\n00:00:03,000 --> 00:00:01,000\nHi","offsetMs":0})));
+test('CLI uses stdin and returns JSON',()=>{const r=spawnSync(process.execPath,['cli.mjs'],{input:"{\"text\":\"1\\n00:00:01,000 --> 00:00:02,500\\nHello\",\"offsetMs\":500}",encoding:'utf8'});assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),"1\n00:00:01,500 --> 00:00:03,000\nHello\n");});
+test('CLI rejects malformed JSON',()=>{const r=spawnSync(process.execPath,['cli.mjs'],{input:'{',encoding:'utf8'});assert.equal(r.status,1);assert.ok(r.stderr.length>0);});
