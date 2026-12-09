@@ -37,8 +37,11 @@ Normalized SRT text with CRLF converted to LF. Cue ordering and text are retaine
 ## Library
 
 ```js
-import { run } from './index.mjs';
-const result = await run({"text":"1\n00:00:01,000 --> 00:00:02,500\nHello","offsetMs":500});
+import { run } from "./index.mjs";
+const result = await run({
+  text: "1\n00:00:01,000 --> 00:00:02,500\nHello",
+  offsetMs: 500,
+});
 ```
 
 The CLI accepts a UTF-8 JSON file path as its only argument, or reads JSON from standard input. It writes JSON to stdout. Invalid input produces an error on stderr and exit code 1. It does not modify input files.
